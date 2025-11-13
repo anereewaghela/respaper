@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recommended Schemes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles1.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Recommended Scheme for You</h2>
+    <div id="recommendedScheme"></div>
+    <hr>
+    <h3>Other Available Schemes</h3>
+    <div id="otherSchemes"></div>
+  </div>
+
+  <!-- Summary Output Modal or Area -->
+  <div style="margin-top: 20px;">
+    <button id="summarize-btn">🧠 Summarize Selected Scheme</button>
+    <pre id="summary-output" style="margin-top: 10px;"></pre>
+  </div>
+
+  <script>
+    const profile = JSON.parse(localStorage.getItem('farmerProfile'));
+
+    const allSchemes = [
+      {
+        name: "PM-KISAN",
+details: `Overview: Launched on February 24, 2019, PM-KISAN is a Central Sector Scheme that provides financial assistance to landholding farmer families across India. Eligible farmers receive ₹6,000 annually, distributed in three equal installments of ₹2,000 every four months, directly into their bank accounts via Direct Benefit Transfer (DBT).
+
+Eligibility Criteria:
+Beneficiaries:
+- All landholding farmer families, which include husband, wife, and minor children, owning cultivable land as per land records of the respective State or Union Territory.
+
+Exclusions:
+- Institutional landholders.
+- Individuals who have held constitutional posts.
+- Serving or retired officers and employees of Central/State Government Ministries/Offices/Departments and their field units.
+- Professionals like doctors, engineers, lawyers, chartered accountants, and architects registered with professional bodies and practicing their profession.
+
+Required Documents:
+- Aadhaar Card: Mandatory for identification and verification.
+- Proof of Citizenship: Documents such as Voter ID or Passport.
+- Land Ownership Documents: Records proving ownership of cultivable land.
+- Bank Account Details: Account number and IFSC code for DBT.
+
+Application Procedure:
+1. Online Registration:
+   - Visit the official PM-KISAN portal: pmkisan.gov.in
+   - Click on "New Farmer Registration" under the "Farmers Corner" section.
+   - Enter Aadhaar number, select state, and fill in the captcha code.
+   - Complete the registration form with personal and bank details.
+   - Submit the form and note the registration number for future reference.
+
+2. Through Common Service Centers (CSCs):
+   - Visit the nearest CSC with the required documents.
+   - The CSC operator will assist in the registration process.
+   - Upon successful registration, an acknowledgment receipt will be provided.
+
+Checking Beneficiary Status:
+- On the PM-KISAN portal, click on "Beneficiary Status" under the "Farmers Corner" section.
+- Enter Aadhaar number, account number, or mobile number, and click "Get Data" to view the status.`,
+
+link: "https://pmkisan.gov.in"
+
+      },
+      {
+        name: "PMFBY Pradhan Mantri Fasal Bima Yojana",
+details: `Overview: Launched on February 18, 2016, PMFBY provides comprehensive crop insurance to farmers against losses due to natural calamities, pests, and diseases. It aims to stabilize farmers' incomes and encourage innovative farming practices.
+
+Eligibility Criteria:
+- All Farmers: Including sharecroppers and tenant farmers growing notified crops in notified areas.
+- Loanee Farmers: Those with Seasonal Agricultural Operations (SAO) loans are mandatorily covered.
+- Non-Loanee Farmers: Can voluntarily opt for the scheme by submitting necessary land records.
+
+Required Documents:
+- Identity Proof: Aadhaar Card, PAN Card, Voter ID, Driving License, or Passport.
+- Address Proof: Aadhaar Card, Voter ID, Driving License, or Passport.
+- Land Ownership Documents: Records such as Khasra, Khatauni, or Land Passbook.
+- Bank Account Details: Account number and IFSC code.
+- Crop Sown Declaration: Details of the crop sown or intended.`,
+
+link: "https://pmfby.gov.in"
+
+      },
+      {
+       
+  "id": "miss",
+  "name": "Modified Interest Subvention Scheme (MISS)",
+  "summary": "Government scheme offering low-interest, short-term credit to farmers for crops and allied activities with on-time repayment incentives.",
+  "eligibility": [
+    "KCC holder",
+    "Engaged in crop cultivation, dairy, poultry, or fisheries"
+  ],
+  "loan_limits": {
+    "overall_max_rupees": 300000,
+    "allied_max_rupees": 200000,
+    "tenure_months": 12
+  },
+  "interest": {
+    "base_apr_percent": 7,
+    "prompt_repayment_incentive_percent": 3,
+    "effective_apr_with_pri_percent": 4,
+    "post_harvest_nwr_apr_percent": 7,
+    "disaster_restructured_apr_percent": 5
+  },
+  "documents_needed": [
+    "Aadhaar card",
+    "Land records (if applicable)",
+    "Kisan Credit Card",
+    "Bank account details (for DBT)"
+  ],
+  "apply_channels": [
+    "Public/Private/Rural/Cooperative bank",
+    "Common Service Centre (CSC)",
+    "Through local agriculture officer"
+  ],
+  "benefits": [
+    "Affordable short-term credit",
+    "Lower interest with on-time repayment",
+    "Post-harvest and disaster support",
+    "No collateral up to ₹2 lakh (as per note)"
+  ],
+  "online_support": {
+    "portal_name": "Kisan Rin Portal",
+    "features": ["Track loan status", "Digital application (bank-routed)", "Faster subvention claim processing"],
+    "url": ""
+  },
+  "notes": [
+    "Your current link points to PM-KMY (pension) and is not MISS. Replace it with a relevant MISS/KCC page.",
+    "‘No collateral up to ₹2 lakh’ can vary by bank/circular—confirm locally."
+  ],
+  "links": [
+    { "label": "Learn more link: https://maandhan.in/scheme/pmkmy", "url": "" }
+  ],
+  "last_updated": "2025-08-17"
+},
+      {
+        name: "Agriculture Infrastructure Fund (AIF)",
+details: `In order to address the existing infrastructure gaps and mobilize investment in agriculture 
+infrastructure, Agri Infra Fund was launched under Aatmanirbhar Bharat Package. AIF was 
+introduced with a vision to transform the agriculture infrastructure landscape of the country. The 
+Agriculture Infrastructure Fund is a medium - long term debt financing facility for investment in 
+viable projects for post- harvest management infrastructure and community farming assets 
+through interest subvention and credit guarantee support. The Fund of Rs. 1 lakh crore under 
+the scheme will be disbursed from FY 2020-21 to FY2025-26 and the support under the scheme 
+will be provided for the duration of FY2020-21 to FY2032-33. 
+Eligibility Criteria: 
+Eligible beneficiaries include Farmers, Agri-entrepreneurs, Start-ups, Primary Agricultural Credit 
+Societies (PACS), Marketing Cooperative Societies, Farmer Producers Organizations(FPOs), 
+Self Help Group (SHG), Joint Liability Groups (JLG), Multipurpose Cooperative Societies, 
+Central/State agency or Local Body sponsored Public Private Partnership Projects, State 
+Agencies, Agricultural Produce Market Committees (Mandis), National & State Federations of 
+Cooperatives, Federations of FPOs (Farmer Produce Organizations) and Federations of Self 
+Help Groups (SHGs). 
+Documents Required 
+• Aadhaar card (for individuals) 
+• KYC documents for the organization (for SHGs, PACS, FPOs, etc.) 
+• Bank account details 
+• Business plan/project proposal (with cost estimate) 
+• Land documents or lease papers (if land-based infrastructure) 
+• Any registration certificate of your entity (if applicable) 
+Where to Apply 
+You can apply through: 
+1. Scheduled Commercial Banks 
+2. Regional Rural Banks (RRBs) 
+3. Small Finance Banks 
+4. NABARD or Cooperative Banks (if supported in your state) 
+5. Apply online at: https://agriinfra.dac.gov.in 
+The Agriculture Infrastructure Fund (AIF) is designed to support loans for building: 
+• Warehouses 
+• Cold storage units 
+• Primary processing units 
+• Sorting and grading facilities 
+• Pack houses 
+• Ripening chambers 
+• Custom hiring centres 
+• Supply chain facilities 
+• Infrastructure for organic produce 
+• Other post-harvest and community farming assets 
+The scheme provides: 
+• Loans up to ₹2 crore with 3% interest subvention (discount) 
+• Credit guarantee coverage (no need for collateral up to ₹2 crore) 
+• Support valid for 7 years on interest discount 
+• Funding disbursed between 2020–2026, but benefits continue up to 2033.`,
+
+        link: "https://agriinfra.dac.gov.in"
+      }
+    ];
+
+    let selectedSchemeText = "";
+
+    function recommendScheme(data) {
+      const age = data.age;
+      const landSize = parseFloat(data.landSize);
+      const income = parseFloat(data.income);
+      const farmingType = data.farmingType;
+
+      if (!age || !landSize || !income || !farmingType) return null;
+
+      if ((age === "20-30" || age === "30-40") && income <= 15000 && landSize <= 2 && farmingType === "Smallholder") {
+        return allSchemes[2];
+      } else if (landSize <= 2) {
+        return allSchemes[0];
+      } else {
+        return allSchemes[1];
+      }
+    }
+
+    function showSchemes() {
+      const recommendation = recommendScheme(profile);
+
+      if (recommendation) {
+        document.getElementById("recommendedScheme").innerHTML = `
+          <div class="scheme-block" onclick="selectScheme(\`${recommendation.details}\`)">
+            <strong>${recommendation.name}</strong><br>
+            <p>${recommendation.details}</p>
+            <a href="${recommendation.link}" target="_blank">Verify / Apply</a>
+          </div>
+        `;
+        selectedSchemeText = recommendation.details; // Auto-select recommended one
+      }
+
+      document.getElementById("otherSchemes").innerHTML = allSchemes.map(s => `
+        <div class="scheme-block" onclick="selectScheme(\`${s.details}\`)">
+          <strong>${s.name}</strong><br>
+          <p>${s.details}</p>
+          <a href="${s.link}" target="_blank">Verify / Apply</a>
+        </div>
+      `).join("");
+    }
+
+    function selectScheme(text) {
+      selectedSchemeText = text;
+      document.getElementById("summary-output").innerText = "Scheme selected. Click Summarize!";
+    }
+
+    async function summarizeScheme() {
+      if (!selectedSchemeText) {
+        alert("Please select a scheme by clicking on it.");
+        return;
+      }
+
+      const response = await fetch('http://127.0.0.1:5000/api/summarize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: selectedSchemeText })
+      });
+
+      const data = await response.json();
+      document.getElementById("summary-output").innerText = data.summary || "No summary available.";
+    }
+
+    document.getElementById("summarize-btn").addEventListener("click", summarizeScheme);
+
+    showSchemes();
+  </script>
+
+</body>
+</html>

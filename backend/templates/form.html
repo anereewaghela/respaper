@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agricultural Scheme Eligibility</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles1.css') }}">
+  <style>
+    /* lightweight UI helpers for the new section */
+    .panel { border: 1px solid #ddd; border-radius: 10px; padding: 1rem; margin-top: 1.25rem; }
+    .row { display: grid; grid-template-columns: 1fr; gap: .75rem; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .badge { display:inline-block; padding:.2rem .5rem; border-radius:.5rem; background:#eee; margin-right:.35rem; font-size:.85rem; }
+    .muted { color:#666; font-size:.9rem; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    textarea { width: 100%; height: 200px; }
+    pre { white-space: pre-wrap; word-wrap: break-word; margin:0; }
+    .split { display:grid; grid-template-columns: 2fr 1fr; gap:1rem; align-items:start; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button onclick="resetLanguage()">Change Language</button>
+    <h2>Agricultural Scheme Eligibility Checker</h2>
+
+    <!-- Google Translate Widget -->
+    <div id="google_translate_element"></div>
+
+    <!-- Your original profile form (unchanged) -->
+    <form id="eligibilityForm">
+      <label for="name">Farmer Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="age">Age:</label>
+      <select id="age" required>
+        <option value="">Select age range</option>
+        <option value="20-30">20-30</option>
+        <option value="30-40">30-40</option>
+        <option value="40-60">40-60</option>
+        <option value="60+">60+</option>
+      </select>
+
+      <label for="state">State/District:</label>
+      <select id="state" required>
+        <option value="">Select your state</option>
+        <option value="Maharashtra">Maharashtra</option>
+        <option value="Punjab">Punjab</option>
+        <option value="Uttar Pradesh">Uttar Pradesh</option>
+        <option value="West Bengal">West Bengal</option>
+        <option value="Bihar">Bihar</option>
+      </select>
+
+      <label for="landSize">Landholding Size (in acres):</label>
+      <input type="number" id="landSize" required>
+
+      <label for="cropType">Crop Type:</label>
+      <select id="cropType" required>
+        <option value="">Select Crop Type</option>
+        <option value="Rice">Rice</option>
+        <option value="Wheat">Wheat</option>
+        <option value="Sugarcane">Sugarcane</option>
+      </select>
+
+      <label for="income">Annual Income (INR):</label>
+      <input type="number" id="income" required>
+
+      <label for="irrigation">Irrigation Availability:</label>
+      <select id="irrigation" required>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <label for="farmingType">Type of Farming:</label>
+      <select id="farmingType" required>
+        <option value="Smallholder">Smallholder</option>
+        <option value="Commercial">Commercial</option>
+        <option value="Organic">Organic</option>
+      </select>
+
+      <label for="machinery">Ownership of Farm Machinery:</label>
+      <select id="machinery" required>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <button type="button" onclick="submitForm()">Create profile</button>
+    </form>
+
+    <!-- New: Summarization Tester (choose algorithm + see metrics) -->
+    <div class="panel">
+      <h3>Summarization Tester (Choose Algorithm)</h3>
+
+      <div class="split">
+        <div>
+          <div class="row">
+            <label for="inputText">Text to Summarize</label>
+            <textarea id="inputText" placeholder="Paste a long paragraph or article here..."></textarea>
+
+            <div class="grid2">
+              <div>
+                <label for="algoSelect">Algorithm</label><br/>
+                <select id="algoSelect">
+                  <option value="bart">BART (facebook/bart-large-cnn)</option>
+                  <option value="pegasus">Pegasus (google/pegasus-xsum)</option>
+                  <option value="t5">T5 (t5-small)</option>
+                  <option value="textrank">TextRank (extractive, local)</option>
+                </select>
+              </div>
+              <div>
+                <label for="modelOverride">HF Model override <span class="muted">(optional for BART/Pegasus/T5)</span></label><br/>
+                <input id="modelOverride" type="text" placeholder="e.g. t5-base" style="width:100%; padding:.55rem .7rem;"/>
+              </div>
+            </div>
+
+            <div class="btns">
+              <button id="btnRun" type="button">Summarize</button>
+              <button id="btnClear" type="button">Clear result</button>
+              <a href="/health" target="_blank"><button type="button">/health</button></a>
+              <a href="/metrics" target="_blank"><button type="button">/metrics</button></a>
+            </div>
+          </div>
+
+          <div id="resultCard" class="panel" style="display:none;">
+            <div id="resultHeader"></div>
+            <div id="resultBadges" style="margin:.5rem 0;"></div>
+            <pre id="resultSummary"></pre>
+          </div>
+        </div>
+
+        <div>
+          <div id="quickHealth" class="panel mono">Health will appear here…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Your existing JS for profile + translate -->
+  <script>
+    function submitForm() {
+      const formData = {
+        name: document.getElementById('name').value,
+        age: document.getElementById('age').value,
+        state: document.getElementById('state').value,
+        landSize: document.getElementById('landSize').value,
+        cropType: document.getElementById('cropType').value,
+        income: document.getElementById('income').value,
+        irrigation: document.getElementById('irrigation').value,
+        farmingType: document.getElementById('farmingType').value,
+        machinery: document.getElementById('machinery').value,
+      };
+      localStorage.setItem('farmerProfile', JSON.stringify(formData));
+      window.location.href = '/result';
+    }
+
+    function resetLanguage() { window.location.href = "/"; }
+
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- ✅ Hook to your static JS that calls /api/summarize and /health -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
